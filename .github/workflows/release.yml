@@ -102,8 +102,14 @@ jobs:
           if (-not $mt) { throw "mt.exe not found" }
           $exe = (Resolve-Path target/release/disktree.exe).Path
           $tmp = Join-Path $env:RUNNER_TEMP "disktree-merged.manifest"
-          & $mt -nologo "-inputresource:$exe;#1" -manifest packaging/windows/admin.manifest "-out:$tmp"
+          & $mt -nologo "-inputresource:$exe;#1" "-out:$tmp"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $xml = [IO.File]::ReadAllText($tmp)
+          $xml = $xml -replace "level=['""]asInvoker['""]", 'level="requireAdministrator"'
+          if ($xml -notmatch 'requireAdministrator') {
+            throw "Failed to switch requestedExecutionLevel to requireAdministrator"
+          }
+          [IO.File]::WriteAllText($tmp, $xml)
           & $mt -nologo -manifest $tmp "-outputresource:$exe;#1"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
