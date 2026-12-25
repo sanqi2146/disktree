@@ -64,4 +64,4 @@ Name: "{autoprograms}\disktree"; Filename: "{app}\disktree.exe"
 Name: "{autodesktop}\disktree"; Filename: "{app}\disktree.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\disktree.exe"; Description: "{cm:LaunchProgram,disktree}"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\disktree.exe"; Description: "{cm:LaunchProgram,disktree}"; Flags: postinstall nowait skipifsilent shellexec
