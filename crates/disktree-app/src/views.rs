@@ -3056,13 +3056,13 @@ fn key_bar(app: &Disktree, theme: &Theme, cx: &Context<'_, Disktree>) -> Div {
         ("space", "标记", Some("space")),
         ("enter", "打开", Some("enter")),
         ("\u{232b}", "上级", Some("backspace")),
-        ("c", "review", Some("c")),
+        ("c", "确认", Some("c")),
         ("hjkl", "移动", None),
         ("/", "筛选", Some("/")),
-        ("[ ]", "depth", Some("[ ]")),
-        ("t", "mode", Some("t")),
+        ("[ ]", "层级", Some("[ ]")),
+        ("t", "模式", Some("t")),
         ("0", "重置", Some("0")),
-        ("v", "volumes", Some("v")),
+        ("v", "卷/来源", Some("v")),
         ("r", "重扫", Some("r")),
     ];
     let mut lane = div()
