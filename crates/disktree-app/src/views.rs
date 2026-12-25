@@ -4640,6 +4640,7 @@ fn help_overlay(app: &Disktree, cx: &Context<'_, Disktree>) -> Stateful<Div> {
         ("d", "切换磁盘占用或表观大小"),
         ("i", "显示或跳过隐藏项目"),
         ("p", "显示或隐藏选中信息栏"),
+        ("T", "切换主题（跟随系统/浅色/深色）"),
         (
             "o",
             if cfg!(target_os = "macos") {

@@ -399,6 +399,7 @@ and shows how much free space was actually gained.
 | `ctrl l` (`⌘L` on macOS) | type or paste a path to go to; `esc` puts the trail back |
 | `g` | the whole disk |
 | `p` | show or hide the selection line |
+| `T` | the system's theme, light or dark |
 | `o` | show it in Finder, File Explorer or the file manager |
 | right-click | open that directory in Finder, File Explorer or the file manager; a file is shown selected in its own |
 | `?` | every key |
