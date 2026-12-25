@@ -1031,7 +1031,7 @@ fn right_click_selects_the_tile_and_opens_it(cx: &mut TestAppContext) {
     });
     assert_eq!(selected, Some(target), "the clicked tile is selected");
     assert!(
-        notice.is_some_and(|text| text.contains("no longer on disk")),
+        notice.is_some_and(|text| text.contains("已不在磁盘上")),
         "the click reached the file manager step"
     );
 }
@@ -3001,32 +3001,32 @@ fn a_click_on_a_key_hint_does_what_the_key_does(cx: &mut TestAppContext) {
 
     // `]` draws one level more; past the deepest the hint starts over.
     assert_eq!(read(&view, cx, |app| app.layout_options.max_depth), 3);
-    click(cx, "key-depth");
+    click(cx, "key-层级");
     assert_eq!(read(&view, cx, |app| app.layout_options.max_depth), 4);
     update(&view, cx, |app, cx| app.adjust_depth(2, cx));
     draw(cx);
-    click(cx, "key-depth");
+    click(cx, "key-层级");
     assert_eq!(read(&view, cx, |app| app.layout_options.max_depth), 1);
 
     // `?` opens the key list, and the keyboard still closes it: the click
     // must not have left the keys with the hint.
-    click(cx, "key-all keys");
+    click(cx, "key-全部快捷键");
     assert!(read(&view, cx, |app| app.show_help));
     press(cx, "escape");
     assert!(!read(&view, cx, |app| app.show_help));
 
     // `v` opens the picker, which takes the keyboard for itself.
-    click(cx, "key-volumes");
+    click(cx, "key-卷/来源");
     assert!(read(&view, cx, |app| app.volumes_open));
     press(cx, "escape");
     assert!(!read(&view, cx, |app| app.volumes_open));
 
     // Moving is four keys and no one click, so that hint stays a label.
-    assert!(cx.debug_bounds("key-move").is_none());
+    assert!(cx.debug_bounds("key-移动").is_none());
 
     // `space` marks the selection, as the key does.
     assert!(read(&view, cx, |app| app.marks.is_empty()));
-    click(cx, "key-mark");
+    click(cx, "key-标记");
     assert_eq!(read(&view, cx, |app| app.marks.len()), 1);
 
     // And on the review screen the footer's hints are buttons too.
