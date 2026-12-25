@@ -5108,9 +5108,9 @@ impl Disktree {
             .map_or_else(|| real.clone(), Path::to_path_buf))
     }
 
-    /// The key that needs the window: `ctrl l` for the path field. Only
-    /// where the treemap has the keyboard, so it does not fire under a
-    /// dialog, a menu or the filter.
+    /// The keys that need the window: `ctrl l` for the path field, and `T`
+    /// for theme switching. Only where the treemap has the keyboard, so they
+    /// do not fire under a dialog, a menu or the filter.
     pub fn on_window_key(
         &mut self,
         event: &KeyDownEvent,
@@ -5136,33 +5136,15 @@ impl Disktree {
             self.open_path_bar(window, cx);
             return true;
         }
+        let shifted = modifiers.shift && !chord && !modifiers.alt;
+        if shifted && event.keystroke.key == "t" {
+            self.cycle_theme(window, cx);
+            return true;
+        }
         false
     }
 
     // ── input ───────────────────────────────────────────────────────────
-
-    /// `T`, the one key that needs the window: the theme follows its
-    /// appearance. Only where the treemap has the keyboard, so it does not
-    /// fire under a dialog, a menu or the filter.
-    pub fn on_window_key(
-        &mut self,
-        event: &KeyDownEvent,
-        window: &Window,
-        cx: &mut Context<'_, Self>,
-    ) -> bool {
-        let quiet = self.can_start_over()
-            && !self.find.is_editing()
-            && !self.show_help
-            && self.crumb_menu.is_none();
-        let modifiers = &event.keystroke.modifiers;
-        let chord = modifiers.control || modifiers.platform;
-        let shifted = modifiers.shift && !chord && !modifiers.alt;
-        if !(quiet && shifted && event.keystroke.key == "t") {
-            return false;
-        }
-        self.cycle_theme(window, cx);
-        true
-    }
 
     /// `T`: the system's theme, then light, then dark, and round again.
     pub fn cycle_theme(&mut self, window: &Window, cx: &mut Context<'_, Self>) {
