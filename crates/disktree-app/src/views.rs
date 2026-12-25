@@ -875,6 +875,13 @@ fn page_header(
         )
 }
 
+pub fn delete_warning(plan: &Plan) -> String {
+    format!(
+        "这将释放 {}。永久删除后无法恢复；如果以后可能还需要，请改为移至回收站。",
+        human_bytes(plan.frees())
+    )
+}
+
 /// The one question disktree asks: a permanent deletion cannot be undone, so
 /// it is an alert dialog that names what goes and what comes back. The trash is
 /// reversible and needs no dialog.
@@ -890,10 +897,7 @@ fn delete_dialog(
         ),
         targets => format!("永久删除 {} 个项目？", targets.len()),
     };
-    let body = format!(
-        "这将释放 {}。永久删除后无法恢复；如果以后可能还需要，请改为移至回收站。",
-        human_bytes(plan.bytes())
-    );
+    let body = delete_warning(&plan);
     let confirm = cx.entity().downgrade();
     let cancel = confirm.clone();
     let actions = div()
@@ -2970,11 +2974,15 @@ fn disk_section(
 }
 
 /// What the volume meter leaves out, and why, when it leaves anything out:
-/// bytes marked on another volume come back there, and bytes no volume can
-/// be found for are not claimed at all. `None` when every marked byte is
-/// this volume's, which is the usual case.
-fn not_counted(plan: &Plan) -> Option<String> {
+/// bytes an unmarked hardlink holds stay where they are, bytes marked on
+/// another volume come back there, and bytes no volume can be found for are
+/// not claimed at all. `None` when every marked byte is this volume's to
+/// give back, which is the usual case.
+pub fn not_counted(plan: &Plan) -> Option<String> {
     let mut parts: Vec<String> = Vec::new();
+    if plan.held() > 0 {
+        parts.push(format!("{} 被别处硬链接占用", human_bytes(plan.held())));
+    }
     if plan.foreign() > 0 {
         parts.push(format!("{} 位于其他卷", human_bytes(plan.foreign())));
     }
@@ -3609,7 +3617,7 @@ fn review(
             &format!(
                 "已标记 {} 项 \u{00b7} 可释放 {}",
                 app.marks.len(),
-                human_bytes(plan.bytes())
+                human_bytes(plan.frees())
             ),
             &theme,
             cx,
@@ -3832,7 +3840,7 @@ fn review_summary(
                 ))
                 .child(widgets::row(
                     "释放空间",
-                    human_bytes(plan.bytes()),
+                    human_bytes(plan.frees()),
                     cx,
                 ))
                 .children(left_out),
