@@ -1802,17 +1802,21 @@ fn make_host_record(
     updated_at_unix: u64,
 ) -> HostRecord {
     match host {
-        HostKey::Local => HostRecord {
-            host_key: host_key.to_owned(),
-            hostname: crate::types::HostIdentity::current()
-                .map_or_else(|| "local".to_owned(), |id| id.hostname),
-            machine_id: crate::types::HostIdentity::current()
-                .and_then(|id| id.machine_id)
-                .unwrap_or_default(),
-            platform: std::env::consts::OS.to_owned(),
-            path_style: u32::from(cfg!(windows)),
-            updated_at_unix,
-        },
+        HostKey::Local => {
+            let identity = crate::types::HostIdentity::current();
+            HostRecord {
+                host_key: host_key.to_owned(),
+                hostname: identity
+                    .as_ref()
+                    .map_or_else(|| "local".to_owned(), |id| id.hostname.clone()),
+                machine_id: identity
+                    .and_then(|id| id.machine_id)
+                    .unwrap_or_default(),
+                platform: std::env::consts::OS.to_owned(),
+                path_style: u32::from(cfg!(windows)),
+                updated_at_unix,
+            }
+        }
         HostKey::Remote(identity) => HostRecord {
             host_key: host_key.to_owned(),
             hostname: identity.hostname.clone(),
