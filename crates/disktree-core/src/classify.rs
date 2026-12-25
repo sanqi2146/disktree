@@ -60,15 +60,15 @@ impl Category {
 
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Code => "Code",
-            Self::AgentScratch => "Agent scratch",
-            Self::Toolchain => "Toolchains",
-            Self::Synced => "Synced",
+            Self::Code => "代码",
+            Self::AgentScratch => "代理临时区",
+            Self::Toolchain => "工具链",
+            Self::Synced => "同步目录",
             Self::Git => "Git",
-            Self::Media => "Media",
-            Self::Documents => "Documents",
-            Self::Cache => "Cache",
-            Self::Other => "Other",
+            Self::Media => "媒体",
+            Self::Documents => "文档",
+            Self::Cache => "缓存",
+            Self::Other => "其他",
         }
     }
 
@@ -128,15 +128,15 @@ impl Reclaim {
     /// The reason, as the "Worth a look" list says it.
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Regenerable => "regenerable",
-            Self::SyncHistory => "sync history",
-            Self::PackageStore => "package store",
-            Self::BuildOutput => "build output",
-            Self::Reinstallable => "reinstallable",
-            Self::SandboxLayers => "sandbox layers",
-            Self::Snapshots => "snapshots",
-            Self::Trash => "trash",
-            Self::Temporary => "temporary",
+            Self::Regenerable => "可重新生成",
+            Self::SyncHistory => "同步历史版本",
+            Self::PackageStore => "包存储缓存",
+            Self::BuildOutput => "构建产物",
+            Self::Reinstallable => "可重新安装",
+            Self::SandboxLayers => "沙盒镜像层",
+            Self::Snapshots => "快照",
+            Self::Trash => "回收站",
+            Self::Temporary => "临时文件",
         }
     }
 
