@@ -32,6 +32,18 @@ jobs:
       - name: Build
         run: cargo build --release --locked -p disktree-app -p disktree-cli
 
+      - name: Embed admin manifest
+        shell: pwsh
+        run: |
+          $mt = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\mt.exe" | Sort-Object FullName | Select-Object -Last 1 -ExpandProperty FullName
+          if (-not $mt) { throw "mt.exe not found" }
+          $exe = (Resolve-Path target/release/disktree.exe).Path
+          $tmp = Join-Path $env:RUNNER_TEMP "disktree-merged.manifest"
+          & $mt -nologo "-inputresource:$exe;#1" -manifest packaging/windows/admin.manifest "-out:$tmp"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $mt -nologo -manifest $tmp "-outputresource:$exe;#1"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Package
         shell: pwsh
         run: |

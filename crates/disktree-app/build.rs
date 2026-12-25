@@ -59,13 +59,6 @@ fn main() {
 
     println!("cargo:rerun-if-changed={}", icon.display());
     println!("cargo:rustc-link-arg-bin=disktree={}", res.display());
-    // Embed UAC manifest so disktree.exe always launches elevated on Windows.
-    if env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
-        println!("cargo:rustc-link-arg-bin=disktree=/MANIFEST:EMBED");
-        println!(
-            "cargo:rustc-link-arg-bin=disktree=/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
-        );
-    }
 }
 
 #[cfg(not(windows))]
